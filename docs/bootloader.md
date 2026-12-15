@@ -1,0 +1,9 @@
+# Boot chain and shim ABI
+
+The original boot chain is Qualcomm early boot → stock U-Boot/vendor boot handling → standalone image under HLOS → relocated Linux uImage. WPS recovery accepts the vendor RAS geometry and can change the NOR contents. No replacement bootloader is required by the tested design.
+
+The stock kernel header declares load and entry `0x41508000`, 1,710,088 payload bytes and data CRC `0x96a199a6`. The stock LZMA Zloader header declares load `0x5f000000`, entry `0x5f0000bc` and 10,454 payload bytes. Recovered command strings include `ATLD ATUR ATMB ATRF ATDU ATGO ATGU ATWF ATPIO`. Their side effects and complete calling path remain open.
+
+The working shim template (preserved in the source archive) checks the ABI using aligned pointers in `0x41500000..0x5fffff00`. It loads the dispatch table from `r8 + 0x54`, checks ABI result 7, uses callback offset `0xe0` for flash reads, and copies aligned 2 KiB chunks via stack scratch space. The source uses CRC32 with polynomial `0xedb88320`, all-ones initial register and final complement. It verifies the first block, copied RAM and whole padded payload. U-Boot environment set/get use table offsets `0x3c` / `0x38`. The shim calls `do_run` at `0xb0` with the checked RAM-only script and triggers `bootm 0x48000000`. The Linux uImage advertises load and entry `0x42208000`. The shim itself loads and enters at `0x46000000`.
+
+The stock-chainload experiment reads at NOR offset `0x01d00000`. The OpenWrt builders instead place Linux in the stock rootfs region beginning at `0x00600000`; HLOS contains the standalone shim. The loop count derives from the padded component size. For v0.2.0 it is 4,674 initramfs chunks or 1,882 persistent chunks. The historical 3,498 count does not describe these release files. Full bootloader disassembly, CPU cache/MMU contract and measured overlap boundaries are open.

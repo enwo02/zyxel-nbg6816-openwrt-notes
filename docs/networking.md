@@ -1,0 +1,7 @@
+# Deployment networking
+
+v0.2.0 was operated with a WireGuard tunnel, WAN as the normal default route, strict IPv4 PBR for selected domains, dnsmasq-full nftset integration, and DNS filtering. The historical team observed ordinary DNS answers, a blocked test domain and traffic counters on the VPN path. Domain-to-IP matching is approximate and IPv6 or private/encrypted resolvers can change behavior. No ad-free claim follows from these observations.
+
+The design places the guest bridge in its own reject-by-default input/forward zone with specific DHCP/DNS and permitted upstream forwarding. Keep isolated guest clients away from management, local subnets and the upstream private networks. Test with separate owner-managed clients and substitute your own addresses and credentials. Prevent WireGuard AllowedIPs from installing a catch-all route if retaining split routing. Check `ip route show default`, `ip rule show`, `wg show interfaces` and the relevant service status over the management link. Keep unsanitized service output private.
+
+The archived LuCI dashboard (preserved in the source archive) contains inventory, usage/history, WAN traffic sampling and device policy controls. The handover records nlbwmon daily windows and retention, `/etc/network-stats/nlbwmon`, and `net.core.rmem_max=524288` under `/etc/sysctl.d/99-network-stats.conf`. Daily rollover and VPN attribution were open, as were scheduled WAN/VPN latency history and password changes. Preserve stock LuCI and use authorized, staged changes only.

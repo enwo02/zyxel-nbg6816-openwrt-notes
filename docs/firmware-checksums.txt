@@ -1,0 +1,6 @@
+1d3a21af13b3bb6bff9d029046275779719ecdf33553ea9e84f0b0fef3a33133  releases/v0.1.0/ras.bin
+f0621d6008112c914101e6cbbc204b893d46c760020f356a35e693e8e44c0003  releases/v0.1.0/kernel.uImage
+0dc01b31ba5ee3abb014326edaa6e243ee8dabf925aaccbb24f022fcc5bce77e  releases/v0.2.0/ras-initramfs.bin
+3dc6956bcdb33bec8971f75c692eb9783fde4023de8c0ff960ab32f1c687e4b6  releases/v0.2.0/ras-persistent.bin
+366a81dcac25a335bf0aa57852d3c40bb4017791cb6803814b1d6235555238e1  releases/kernel-security-20261215/ras-initramfs.bin
+cf3cd62a27623fcc46bc7e78e434ed514bed4f1039faa2296cc4d66e542fd038  releases/kernel-security-20261215/ras-persistent.bin

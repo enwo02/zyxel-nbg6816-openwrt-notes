@@ -4,9 +4,11 @@ This reference preserves the decisions and experimental results behind an indepe
 
 > **Use at your own risk.** The code and documentation are provided as is. They may contain errors or may not apply to your router. Following these notes can leave the router unusable or erase data. Verify your hardware and recovery plan before making changes. To the extent permitted by law, the author makes no warranties and accepts no liability for damage, downtime, data loss, or other losses arising from use of or reliance on this material.
 
-1. Read [the technical record](technical-record.md) for the boot chain, flash layout, board changes, Quantenna protocol and evidence.
+**Read offline:** [Download the complete engineering handbook (PDF)](output/pdf/NBG6816-OpenWrt-Engineering-Handbook.pdf).
+
+1. Skim [the technical record](technical-record.md) for the project at a glance. Use the [detailed engineering reference](docs/index.md) for the full chapter map.
 2. Read [AGENTS.md](AGENTS.md) when handing the project to a coding assistant.
-3. Pick the track you need, then consult the pinned upstream projects and continue at the listed open question. Local experiment commit IDs serve as provenance anchors for the maintainer's full archive.
+3. Follow the [source map](docs/source-references.md) and continue from the last verified milestone. The [historical retrospective](docs/retrospective.md) preserves the original reasoning and dead ends, alongside a [corrections guide](docs/retrospective-review.md).
 
 The original router booted Linux 6.12.112 and ran OpenWrt from eMMC with DSA Ethernet and working 2.4 GHz. Separate 5 GHz experiments reached client association, DHCP and internet access. Production integration and a second-unit recovery exercise remain open.
 

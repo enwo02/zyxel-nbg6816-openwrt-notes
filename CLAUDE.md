@@ -1,1 +1,1 @@
-Read [AGENTS.md](AGENTS.md) and [the technical record](technical-record.md) before proposing a build or hardware experiment.
+Read [AGENTS.md](AGENTS.md) and [the detailed engineering index](docs/index.md) before proposing a build or hardware experiment.

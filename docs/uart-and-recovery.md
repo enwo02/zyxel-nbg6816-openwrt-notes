@@ -1,0 +1,9 @@
+# UART and WPS/TFTP recovery
+
+The port selects GSBI4 serial and the initramfs shim sets `console=ttyMSM0,115200n8 rdinit=/init nbg6816_shim=1`. This is source evidence for the Linux console format. The PCB pin order, measured voltage, and bootloader serial settings are unverified. Locate ground with the unit off, measure signal levels with a suitable meter or scope, connect a correctly levelled TTL adapter and cross TX/RX. Keep the adapter power pin disconnected. The historical serial experiment lost connectivity temporarily and did not establish causation.
+
+The router was observed requesting `ras.bin` from the workstation at `192.168.1.99`; its own recovery address was `192.168.1.1`. Use direct Ethernet, WAN unplugged, a static `192.168.1.99/24` on the chosen interface and the stock WPS-at-power-on recovery path. Switch isolation, correct physical port and precise WPS release timing should be confirmed on a bench. The initial RRQ uses UDP 69 and data may follow via a different UDP port.
+
+Prepare the checksum-gated server (preserved in the source archive) in a virtual environment with `tftpy`. First test transport without a router using `--loopback-test` and a local TFTP client on UDP 1069. For approved physical recovery, the server binds the static recovery address on UDP 69, which may require privileges. Invoke it with the verified image path and expected SHA-256. Have wired console or SSH ready. Capture the transfer with `tcpdump -ni INTERFACE 'arp or udp'` if needed.
+
+**Stock recovery may program NOR even when the image boots an initramfs.** Keep power on during programming. An RRQ proves only that the recovery path requested the file. Require checksum match, full transfer, device restart, expected kernel and `nbg6816_shim=1` before interpreting the result as OpenWrt boot.
